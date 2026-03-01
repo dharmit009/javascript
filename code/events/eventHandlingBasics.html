@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Event Handling</title>
+</head>
+<body>
+	<h1>Hello, World!</h1>
+	<p> Lorem, ipsum dolor sit amet consectetur adipisicing elit. Omnis,
+	officia! Nemo dolore cum delectus impedit debitis laudantium deleniti
+	maiores perferendis ab vel. Neque.</p>
+</body>
+<script>
+	document.body.style.backgroundColor = '#1a1a1a';
+	let a = document.querySelector('h1');
+	a.addEventListener("click", ()=>{
+		a.style.color = 'greenyellow';
+	});
+
+	let p = document.querySelector("p");
+	p.addEventListener("click", ()=>{
+		p.style.color = 'greenyellow';
+	})
+
+	function doubleClick(){
+		p.style.letterSpacing = "0.05rem";
+	}
+	p.addEventListener("dblclick", doubleClick)
+	p.removeEventListener("dblclick", doubleClick)
+</script>
+</html>

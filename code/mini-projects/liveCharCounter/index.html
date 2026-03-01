@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Character Counter</title>
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .main {
+            height: 100%;
+            width: 100%;
+            background-color: slategray;
+            display: flex;
+            text-align: center;
+            text-transform: none;
+            text-decoration: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 18rem;
+        }
+
+        .main .usertext,
+        .main .counter {
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 12rem;
+            font-weight: 800;
+            color: rgb(163, 185, 208);
+            word-break: break-all;
+            word-spacing: 0.3rem;
+            line-height: 18rem;
+            text-wrap-mode: wrap;
+            padding: 1rem;
+            text-overflow: ellipsis;
+        }
+
+        .main .counter {
+            position: fixed;
+            font-weight: 200;
+            bottom: 1rem;
+            font-size: 2rem;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+        <p class="usertext">Hello</p>
+        <p class="counter"><span class="count">0</span> Chars</p>
+    </div>
+
+</body>
+
+<script>
+
+    var main = document.querySelector(".main");
+    var userin = document.querySelector(".usertext");
+    var countText = document.querySelector(".count");
+    userin.textContent = "";
+
+
+    var counter = 0;
+    window.addEventListener("keydown", function (event) {
+        var eve = event.key;
+        if (eve === ".") {
+            counter = 0;
+            userin.textContent = "";
+            countText.textContent = counter;
+        } else if (eve != "Backspace" && eve != "Alt" && eve !== "Space" && eve !== "Shift" && eve !== "Tab" && eve !== "Control" && eve !== ".") {
+            counter += 1;
+            userin.textContent += eve;
+            countText.textContent = counter;
+        }
+    });
+
+</script>
+
+</html>

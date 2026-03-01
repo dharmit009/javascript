@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Common Events</title>
+	<style>
+		* {
+			margin: 0px;
+			padding: 0px;
+		}
+
+		body {
+			margin: 0.5rem;
+			padding: 0.5rem;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+		}
+	</style>
+</head>
+
+<body>
+	<p
+		style="color:grey; text-transform: uppercase; font-weight: 700; font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">
+		You Pressed:
+	</p><br>
+	<h1></h1>
+</body>
+<script>
+	let body = document.body;
+	let para = document.querySelector('p');
+	// body.style.backgroundColor = '#1a1a1a';
+	// body.style.color = 'greenyellow';
+	let displayer = document.querySelector('h1');
+	document.addEventListener("keydown", (e) => {
+		displayer.innerHTML = e.key;
+	});
+
+	para.style.color = '#D3C5E5';
+	body.style.backgroundColor = '#735DA5';
+	body.style.color = '#D3C5E5';
+	let dark = true;
+	document.addEventListener("click", () => {
+		if (dark === true) {
+			body.style.backgroundColor = '#735DA5';
+			body.style.color = '#D3C5E5';
+			para.style.color = '#D3C5E5';
+			body.style.transition = '700ms';
+			dark = false;
+		} else {
+			para.style.color = '#735DA5';
+			body.style.color = '#735DA5';
+			body.style.backgroundColor = '#D3C5E5';
+			body.style.transition = '700ms';
+			dark = true;
+		}
+	})
+
+</script>
+
+</html>

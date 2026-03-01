@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mouse Over</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .main {
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .main p {
+            font-size: 4rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-style: italic;
+            letter-spacing: 0.2rem;
+            word-spacing: 0.3rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <p>Hello World</p>
+    </div>
+</body>
+
+<script>
+    var main = document.querySelector(".main");
+    var text = document.querySelector("p");
+    main.addEventListener("mouseover", () => {
+        var color1 = Math.floor(Math.random() * 256);
+        var color2 = Math.floor(Math.random() * 256);
+        var color3 = Math.floor(Math.random() * 256);
+        var inverter = Math.floor(color1 + color2 + color3 / 3);
+        // console.log(inverter);
+        main.style = `background-color: rgb(${color1}, ${color2}, ${color3}); transition: 3000ms;`
+        text.textContent = `rgb(${color1}, ${color2}, ${color3})`;
+        text.style = `color: rgb(${inverter}, ${inverter}, ${inverter}); transition: fade; duration: 3000ms;`
+    })
+    main.addEventListener("mouseout", () => {
+        var color1 = Math.floor(Math.random() * 256);
+        var color2 = Math.floor(Math.random() * 256);
+        var color3 = Math.floor(Math.random() * 256);
+        var inverter = Math.floor(color1 + color2 + color3 / 3);
+        // console.log(inverter);
+        main.style = `background-color: rgb(${color1}, ${color2}, ${color3}); transition: 3000ms;`
+        text.textContent = `rgb(${color1}, ${color2}, ${color3})`;
+        text.style = `color: rgb(${inverter}, ${inverter}, ${inverter}); transition: fade; duration: 3000ms;`
+    })
+</script>
+
+</html>

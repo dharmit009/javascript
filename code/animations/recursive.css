@@ -1,0 +1,19 @@
+body {
+  background-color: #2a2a2a;
+}
+
+.wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(20vw, 20vh);
+  height: min(20vw, 20vh);
+  background-color: green;
+}
+
+.square {
+  width: 100px;
+  height: 100px;
+  background-color: #4a4a4a;
+}

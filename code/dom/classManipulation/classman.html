@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Norican&display=swap"
+      rel="stylesheet"
+    />
+    <title>Class Manipulation</title>
+
+    <style>
+      .norican-regular {
+        font-family: "Norican", cursive;
+        font-weight: 400;
+      }
+      .hey {
+        padding: 2rem;
+        margin: 2rem;
+        border-radius: 1rem;
+        font-size: 4rem;
+      }
+      .ita {
+        font-style: italic;
+        color: greenyellow !important;
+     }
+    </style>
+  </head>
+
+<body>
+    <h1>
+      Hello <span class="accent">,</span> World <span class="accent">!</span>
+    </h1>
+  </body>
+
+  <script>
+    let colors = {
+      white: "#e3d9d1",
+      accent: "#cd432d",
+      black1: "#262626",
+      black2: "#1b1b1b",
+      black3: "#0c0b0b",
+      green: "#ADFF2F",
+      pink: "#FF2FAD",
+      blue: "#2FADFF",
+    };
+    let heading = document.querySelector("h1");
+    console.log(heading.classList);
+    heading.classList.add("hey");
+    heading.style.color = colors["white"];
+    heading.style.fontStyle = "italic";
+    heading.style.fontFamily = "Norican";
+    heading.style.letterspacing = "1rem";
+    heading.style.backgroundColor = colors["black2"];
+    document.body.style.backgroundColor = colors["black3"];
+
+    let xSpan = Array.from(document.getElementsByClassName("accent"));
+    xSpan.forEach((x) => {
+      x.style.color = colors["accent"];
+    });
+
+    heading.classList.toggle("ita");
+  </script>
+</html>

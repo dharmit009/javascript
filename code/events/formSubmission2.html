@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Submission 2</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            background-color: #1a1a1a;
+            margin: 0px;
+            padding: 0px;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .formCenter {
+            width: 50vw;
+            height: 96vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            /* border: 2px solid coral; */
+        }
+
+        #dataForm {
+            height: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-around;
+            /* border: 2px solid goldenrod; */
+        }
+
+        #dataForm .userin {
+            padding: 1rem;
+        }
+
+        #dataForm .submit {
+            padding: 1rem 4.5rem;
+            background-color: lightskyblue;
+            color: black;
+            text-transform: capitalize;
+            border-radius: 0.3rem;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .main {
+            /* border: 2px solid whitesmoke; */
+            display: inline-flex;
+            width: 70%;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            /* display: none; */
+            display: flex;
+            margin: 0.3rem 0.3rem;
+            padding: 0rem 0.2rem 0.5rem 0.3rem;
+            height: 42vh;
+            width: 20vw;
+            /* border: 2px solid pink; */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.7rem;
+            border: 3px solid #0f0f0f;
+            background-color: #2a2a2a;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+
+        }
+
+        .card h3 {
+            font-size: 2rem;
+            margin-top: 2rem;
+            color: teal;
+        }
+
+        .card h5 {
+            font-size: 0.8rem;
+            color: gray;
+        }
+
+        .card .profile {
+            margin-top: 1.8rem;
+            border-radius: 100%;
+            height: 100px;
+            width: 100px;
+            border: 2px solid #3c3c3c;
+            overflow: hidden;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="formCenter">
+            <form id="dataForm" action="">
+                <input name="pfpurl" placeholder="Image" type="url" class="userin image">
+                <input name="fullname" placeholder="Name" type="text" class="userin name">
+                <input name="profession" placeholder="Profession" type="text" class="userin profession">
+                <input type="submit" value="submit" class="submit">
+            </form>
+        </div>
+    </div>
+
+
+</body>
+
+<script>
+    // convert the following structure into js and add it to the dom ...
+    // <div class="main">
+    //     <div class="card">
+    //         <div class="profile">
+    //             <img class="pfp" src=""></img>
+    //         </div>
+    //         <h3>Dharmit Shah</h3>
+    //         <h5>Ex CoFounder at Clicksleek</h5>
+    //     </div>
+    // </div>
+
+    var form = document.querySelector("#dataForm");
+    var mainDiv = document.createElement("div");
+    mainDiv.classList.add("main");
+
+    form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        var cardDiv = document.createElement("div");
+        var profileDiv = document.createElement("div");
+        var imageLayer = document.createElement("img");
+        var h3 = document.createElement("h3");
+        var h5 = document.createElement("h5");
+        var container = document.querySelector(".container");
+        var formInputs = document.querySelectorAll("input");
+
+        cardDiv.classList.add("card");
+        profileDiv.classList.add("profile");
+        imageLayer.classList.add("pfp");
+        profileDiv.appendChild(imageLayer);
+        cardDiv.appendChild(profileDiv);
+        cardDiv.appendChild(h3);
+        cardDiv.appendChild(h5);
+        mainDiv.appendChild(cardDiv);
+        container.appendChild(mainDiv);
+        imageLayer.setAttribute("src", formInputs[0].value)
+        h3.textContent = formInputs[1].value;
+        h5.textContent = formInputs[2].value;
+        cardDiv.style = "display:flex;";
+
+        formInputs.forEach(eachInput => {
+            if (eachInput.type !== "submit") {
+                eachInput.value = "";
+            }
+        });
+
+    })
+
+</script>
+
+</html>

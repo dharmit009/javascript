@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ephesis&display=swap"
+      rel="stylesheet"
+    />
+    <title>DOM | Practice Questions</title>
+    <style>
+      body {
+        margin: 0.3rem 1.5rem;
+        /* background-color: white !important; */
+      }
+      p {
+        font-size: 1rem;
+        font-family: Georgia, "Times New Roman", Times, serif;
+        letter-spacing: 0.03rem;
+        word-spacing: 0.3rem;
+        text-align: justify;
+      }
+      .buy {
+        display: flex;
+        flex-direction: row;
+        justify-items: center;
+        align-items: center;
+        justify-content: flex-start;
+      }
+	  .rowStyler {
+        display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-items: center;
+		border: 2px solid white;
+		padding: 1rem;
+	  }
+      .ephesis-regular {
+        font-family: "Ephesis", cursive;
+        font-weight: 400;
+        font-style: normal;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="hero">
+      <h1>Hello</h1>
+      <div id="buyz" class="buysection">
+        <button type="button" class="buy-now" disabled>Contact Us</button>
+        <button type="button" class="buy-now">Buy Now</button>
+        <button type="button" class="buy-now">Buy Now</button>
+      </div>
+    </div>
+    <ul>
+      <li>Item one</li>
+      <li>Item two</li>
+      <li>Item three</li>
+      <li>Item four</li>
+    </ul>
+    <img src="https://placehold.co/200x100" alt="Place Holder Image" />
+  </body>
+
+  <script>
+    let colors = {
+      white: "#f7f7e5",
+      accent: "#cd432d",
+      black1: "#262626",
+      black2: "#1b1b1b",
+      black3: "#0c0b0b",
+      green: "#ADFF2F",
+      pink: "#FF2FAD",
+      blue: "#2FADFF",
+    };
+
+    document.body.style.backgroundColor = colors["black3"];
+    document.body.style.color = colors["white"];
+    let hone = document.querySelector("h1");
+    // hone.style.backgroundColor = colors["black2"];
+    // hone.style.padding = "1.5rem";
+    hone.style.fontStyle = "cursive";
+    hone.style.color = colors["green"];
+    hone.style.fontFamily = "Ephesis, cursive";
+    hone.style.fontSize = "3rem";
+    hone.style.borderRadius = "1rem";
+    hone.innerText = "Hello, World!";
+
+    let buyButtons = document.querySelectorAll(".buy-now");
+    buyButtons.forEach((element) => {
+      element.style.padding = "0.5rem 1.2rem";
+      element.style.border = `2px solid ${colors["black1"]} `;
+      element.style.borderRadius = "0.3rem";
+      element.style.color = `${colors["black1"]}`;
+      element.style.fontWeight = 600;
+    });
+    buyButtons[0].style.backgroundColor = colors["green"];
+    buyButtons[1].style.backgroundColor = colors["blue"];
+    buyButtons[2].style.backgroundColor = colors["pink"];
+    buyButtons[0].style.position = "absolute";
+    buyButtons[0].style.float = "right";
+    buyButtons[0].style.right = "4rem";
+    buyButtons[1].style.display = "none";
+    buyButtons[2].style.display = "none";
+    buyButtons[0].removeAttribute("disabled");
+
+    let buySection = document.getElementById("buyz");
+    // console.log(buySection)
+    buySection.classList.add("buy");
+
+    let liElements = Array.from(document.querySelectorAll("li"));
+    liElements.forEach((element) => {
+      console.log(element.innerText);
+      element.style.color = colors["green"];
+    });
+
+    let placeImage = document.querySelector("img");
+    console.log(placeImage.getAttribute("src"));
+    console.log(placeImage.src);
+    placeImage.style.borderRadius = "0.3rem";
+    placeImage.style.margin = "1.3rem 0rem";
+    placeImage.style.border = `1.5px solid ${colors["blue"]}`;
+    placeImage.style.boxShadow =
+      "rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px";
+
+    let divo = document.createElement("div");
+    divo.setAttribute("title", "Hello World");
+    divo.innerHTML = "<p class='remove'> lorem ipsum </p>";
+    document.body.append(divo);
+
+    let para = document.querySelectorAll("p");
+    para.forEach((p) => {
+      p.style.color = colors["white"];
+    });
+    // console.log(divo.ELEMENT_NODE);
+    divo.removeChild(document.querySelector(".remove"));
+
+	let heroSection = document.getElementById('hero');
+	heroSection.classList.add('rowStyler');
+	heroSection.style.backgroundColor = colors["black1"];
+
+  </script>
+</html>

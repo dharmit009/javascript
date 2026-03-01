@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>File Upload | Event Handling</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: 'border-box'
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            background-color: #222;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #uploadFile {
+            display: none;
+        }
+
+        .uploadDiv {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px dashed gainsboro;
+            margin: 1rem;
+            padding: 1rem;
+            height: 30vh;
+            width: 60vw;
+            border-radius: 0.7rem;
+            background-color: #111222;
+        }
+
+        .uploadDiv button {
+            padding: 0.3rem 0.7rem;
+            border: 2px solid gainsboro;
+            border-radius: 0.3rem;
+            background-color: darkslateblue;
+            color: white;
+        }
+
+        .uploadDiv button:hover {
+            background-color: #222111;
+        }
+
+        .status {
+            margin: 0.2rem;
+            padding: 0.2rem;
+            color: grey;
+        }
+    </style>
+</head>
+
+<body>
+    <input type="file" name="files[]" id="uploadFile">
+    <div class="uploadDiv">
+        <button type="button">
+            <i class="fa-solid fa-upload"></i>
+            Upload File
+        </button>
+        <p class="status"></p>
+    </div>
+</body>
+
+<script>
+    let uploadingDiv = document.querySelector(".uploadDiv");
+    let uploader = document.querySelector('#uploadFile');
+    let uploadButton = document.querySelector('button');
+    let status = document.querySelector('.status');
+    status.textContent = "Files Uploaded: ";
+    status.style = "display: none;"
+
+    uploadingDiv.addEventListener("click", () => { uploader.click(); })
+    uploadingDiv.addEventListener("drag", () => { console.log("dragging") });
+    // uploadButton.addEventListener("click", () => { uploader.click(); });
+    uploader.addEventListener("change", () => {
+        var files = uploader.files;
+        // status.textContent = files[0].name + " was uploaded successfully!";
+        // console.log(files[0].name);
+        for (const key in files) {
+            if (!Object.hasOwn(files, key)) continue;
+            const element = files[key];
+            status.textContent += `${element.name}, `;
+        }
+        status.style = "display: flex;"
+    })
+
+</script>
+
+</html>

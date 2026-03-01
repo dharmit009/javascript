@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Capturing</title>
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+        }
+
+        body,
+        .main {
+            color: greenyellow;
+            height: 100vh;
+            width: 100vw;
+            background-color: #2a2a2a;
+        }
+
+        button {
+            height: 2rem;
+            width: 5rem;
+            border: 1px solid #2a2a2a;
+            margin: 8px;
+            background-color: greenyellow;
+            font-size: 1.2rem;
+            border-radius: 0.3rem;
+            letter-spacing: 1px;
+            color: #2a2a2a;
+        }
+
+        .a,
+        .b,
+        .c {
+            height: 80%;
+            width: 80%;
+            border: 2px solid navy;
+            color: #1a1a1a;
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            justify-content: space-around;
+        }
+
+        .a p,
+        .b p,
+        .c p {
+            color: #4a4a4a;
+            font-size: 6rem;
+            padding: 1rem;
+        }
+
+        .a {
+            background-color: deeppink;
+        }
+
+        .b {
+            background-color: deepskyblue;
+        }
+
+        .c {
+            background-color: aquamarine;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+        <div class="a">
+            <p>a</p>
+            <div class="b">
+                <p>b</p>
+                <div class="c">
+                    <button type="button">click</button>
+                    <p>c</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+<script>
+    var a = document.querySelector(".a");
+    var b = document.querySelector(".b");
+    var c = document.querySelector(".c");
+    var button = document.querySelector("button");
+
+    button.addEventListener("click", function (event) {
+        alert("button clicked");
+    })
+    a.addEventListener("click", function (event) {
+        alert("Clicked Received on Div A");
+    }, true)
+    b.addEventListener("click", function (event) {
+        alert("Clicked Received on Div B");
+    })
+    c.addEventListener("click", function (event) {
+        alert("Clicked Received on Div C");
+    }, true)
+</script>
+
+</html>

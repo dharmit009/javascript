@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Difference | Input Data Value</title>
+</head>
+
+<body>
+    <input type="text" placeholder="name">
+
+</body>
+
+<script>
+
+    let userin = document.querySelector('input')
+    let p1 = document.createElement('p');
+    let p2 = document.createElement('p');
+    userin.addEventListener("input", (x) => {
+        if (p1 !== null) {
+            p1.textContent = "Current Data: " + x.data;
+            document.body.appendChild(p1);
+        }
+        p2.textContent = "Current Value: " + userin.value;
+        document.body.appendChild(p2);
+    })
+
+</script>
+
+</html>

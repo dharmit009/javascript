@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Submission</title>
+    <style>
+        * {
+            margin: 0rem;
+            padding: 0rem;
+            box-sizing: border-box;
+        }
+
+        .pfp {
+            height: 40vh;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        html,
+        body {
+            height: 100vh;
+            width: 100vw;
+            display: inline-flex;
+        }
+
+        input {
+            padding: 0.1rem;
+            margin: 0.1rem 0.1rem;
+            display: block;
+        }
+
+        form,
+        input,
+        .card {
+            margin: 1rem;
+        }
+
+
+        .card {
+            display: none;
+            margin-top: 2rem;
+            flex-direction: column;
+            border: 1px solid grey;
+            border-radius: 0.3rem;
+            height: 60vh;
+            width: 40vw;
+            min-height: 52vh;
+            max-height: 78vh;
+            overflow: hidden;
+        }
+
+        .pdetails {
+            display: flex;
+            align-items: flex-start;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+            padding: 1rem;
+        }
+
+        .name {
+            font-size: 1.7rem;
+            font-style: italic;
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-weight: 800;
+            opacity: 0.8;
+            margin-bottom: 1.3rem;
+        }
+
+        strong {
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            opacity: 0.7;
+        }
+
+        span {
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+
+    <form id="cardForm">
+        <input type="url" placeholder="Profile Picture Url">
+        <input type="text" placeholder="fname">
+        <input type="text" placeholder="age">
+        <input type="text" placeholder="gender">
+        <input type="text" placeholder="email">
+        <input type="submit" value="Submit">
+    </form>
+
+    <div class="card">
+        <img class="pfp" src="https://placehold.co/100x100" alt="profile" srcset="">
+        <div class="pdetails">
+            <h2 class="name">Dharmit Shah</h2>
+            <div class="detailbox">
+                <strong>Age: </strong> <span class="age">24</span><br>
+                <strong>Gender: </strong>
+                <span class="gender">Male</span><br>
+                <strong>Email: </strong>
+                <span class="email">example@gmail.com</span><br>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+
+<script>
+
+    var card = document.querySelector(".card")
+    var pfp = document.querySelector(".pfp")
+    var fname = document.querySelector(".name")
+    var age = document.querySelector(".age");
+    var gender = document.querySelector(".gender")
+    var email = document.querySelector(".email")
+
+    var cardData = [pfp, fname, age, gender, email]
+
+    var forme = document.getElementById("cardForm");
+    forme.addEventListener("submit", (event) => {
+        event.preventDefault();
+        var dataNode = Array.from(event.target);
+        for (let i = 0; i < dataNode.length - 1; i++) {
+            const element = dataNode[i];
+            if (i === 0) {
+                cardData[i].setAttribute("src", element.value);
+            }
+            else {
+                console.log(cardData[i], element.value)
+                cardData[i].textContent = element.value;
+            }
+        }
+        card.style = "display: inline-flex;"
+    })
+
+
+</script>
+
+</html>

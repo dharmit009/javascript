@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        .main {
+            display: flex;
+            flex-direction: row;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .left,
+        .right {
+            background-color: #2a2a2a;
+            width: 50%;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        form>* {
+            margin: 1rem;
+            padding: 0.5rem 2rem;
+            width: 40vh;
+        }
+
+        .right {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .card {
+            user-select: none;
+            margin: 1rem;
+            color: gainsboro;
+            height: 46vh;
+            width: 21vw;
+            padding: 0rem;
+            border: 3px solid greenyellow;
+            background-color: #4a4a4a;
+            border-radius: 8px;
+        }
+
+        .details {
+            padding: 0rem 0.6rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card>* {
+            margin-bottom: 1rem;
+        }
+
+        .fullname {
+            font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+            font-size: 2rem;
+        }
+
+        .whoru {
+            margin-top: 1rem;
+            font-family: monospace;
+            font-size: 1.1rem;
+            overflow: hidden;
+            text-overflow: clip;
+        }
+
+        .inner {
+            /* border: 2px solid yellow; */
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            width: 100%;
+            overflow: hidden;
+            text-overflow: clip;
+        }
+
+        .inner .gs::before {
+            content: "#";
+        }
+
+        .inner .gs {
+            rotate: 270deg;
+            font-style: italic;
+            font-size: 2.3rem;
+            color: #0a0a0a;
+            opacity: 0.3;
+        }
+
+        .iwrap {
+            width: 100%;
+            height: 10rem;
+            overflow: hidden;
+        }
+
+        img {
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main">
+        <div class="left">
+            <form>
+                <p class="emsg" style="color: red;"></p>
+                <input type="text" name="fname" id="fname" placeholder="First Name">
+                <input type="text" name="lname" id="lname" placeholder="Last Name">
+                <select name="gender" id="gender">
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                    <option value="others">Others</option>
+                </select>
+                <textarea name="bio" id="bio" cols="25" rows="5"
+                    placeholder="Tell us about yourself">A Certified Junior Penetration Tester with an experience of 3+ years in Web Development.</textarea>
+                <button type="submit" value="submit">Submit</button>
+            </form>
+        </div>
+        <div class="right">
+            <div class="card">
+                <div class="iwrap">
+                    <img src="https://placehold.co/100x100" alt="default.jpg">
+                </div>
+                <div class="details">
+                    <h2 class="fullname">Dharmit Shah</h2>
+                    <div class="inner">
+                        <p class="whoru">A Certified Junior Penetration Tester with an experience of 3+ years in Web
+                            Development</p>
+                        <p class="gs">Male</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+<script>
+    var emsg = document.querySelector(".emsg");
+    var cardForm = document.querySelector("form");
+    var h2 = document.querySelector(".fullname");
+    var gs = document.querySelector(".gs").value;
+    cardForm.addEventListener("submit", function (eve) {
+        eve.preventDefault();
+        var fullname = fname + " " + lname;
+        var fname = document.querySelector("#fname").value
+        var lname = document.querySelector("#lname").value;
+        if (fname.length <= 2 && lname.length <= 2) {
+            emsg.textContent = "Name should not be less than 2 characters.";
+        } else {
+            h2.textContent = fullname;
+        }
+    })
+
+</script>
+
+</html>

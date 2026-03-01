@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Handling</title>
+</head>
+
+<body>
+    <Label>Name: </Label>
+    <input type="text" placeholder="Enter your name">
+    <p></p>
+</body>
+
+<script>
+
+    let userin = document.querySelector("input");
+    let para = document.querySelector("p");
+    userin.addEventListener("input", () => {
+        para.innerText = userin.value;
+    })
+
+</script>
+
+</html>

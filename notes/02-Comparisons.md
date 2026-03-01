@@ -1,4 +1,4 @@
-# If and Else Loop:
+## If and Else Loop:
 
 ```js
 if (height > 6) {
@@ -43,6 +43,13 @@ if (undefined) {
 
 ```
 
+> **Note:**
+To find if the value is true or false to go browser console and enter the following:
+> !!null        // Returns false 
+> !!1           // Returns true
+
+All the values which are 0, false, '', null, undefined, NaN, document.all represent false values. 
+
 **Common truthy values include:**
 
 - true
@@ -80,3 +87,21 @@ console.log(myName ?? "Anonymous"); // "Lane"
 > **Note:** 
 > - If the value on the left of `??` is `null` or `undefined`, the value on the right is returned. 
 > - Otherwise, the value on the left is returned. It's a way to set sane defaults for variables that might be empty.
+
+## Typeof:
+
+```js 
+typeof 12      // number
+typeof NaN     // number
+typeof "Harsh" // string
+typeof null    // object
+
+```
+
+## Type Coersion
+
+```js
+console.log("5" + 1); // returns 51
+console.log("5" - 1); // returns 4 
+
+```
